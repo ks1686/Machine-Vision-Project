@@ -33,9 +33,15 @@ updates:
       # A grouped uv bump to numpy 2 silently downgrades mediapipe to 0.10.14.
       - dependency-name: "numpy"
         update-types: ["version-update:semver-major"]
-      # opencv-python 5.x requires numpy>=2 on Python 3.9+, same trap.
+      # opencv-python 4.12+ and 5.x require numpy>=2 on Python 3.9+, same trap
+      # (4.11.x is the last release that accepts numpy 1.26). A grouped ruff
+      # update run failed with "No solution found" on 4.14, so the 4.x minors
+      # are blocked by version, not only the 5.x major.
       - dependency-name: "opencv-python"
-        update-types: ["version-update:semver-major"]
+        versions: [">=4.12"]
+      # pandas 3.1+ requires numpy>=2.0.2; 3.0.x still accepts numpy>=1.26.
+      - dependency-name: "pandas"
+        versions: [">=3.1"]
       # SciPy 1.18.0+ requires numpy>=2.0,<2.8. Stay on 1.17.x (numpy>=1.26.4,<2.7)
       # until MediaPipe no longer pins numpy<2.
       - dependency-name: "scipy"

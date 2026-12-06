@@ -62,7 +62,8 @@ the same Dependabot group require NumPy 2 on Python 3.12:
 | --- | --- |
 | mediapipe 0.10.21 | `numpy<2` (added in 0.10.15; see [google-ai-edge/mediapipe#5612](https://github.com/google-ai-edge/mediapipe/issues/5612)) |
 | mediapipe 0.10.14 | `numpy` with **no upper bound** (May 2024, before NumPy 2) |
-| opencv-python 5.0.0.93 | `numpy>=2` when `python_version >= "3.9"` |
+| opencv-python 4.12.0.88 and later (incl. 5.0.0.93) | `numpy>=2` when `python_version >= "3.9"` |
+| pandas 3.1.0 and later | `numpy>=2.0.2` on Python < 3.14 (3.0.x accepts `numpy>=1.26.0`) |
 | scipy 1.18.1 | `numpy>=2.0.0,<2.8` |
 | scipy 1.17.1 | `numpy>=1.26.4,<2.7` (compatible with this lock) |
 
@@ -84,7 +85,9 @@ OpenCV 5 `warpAffine` numerical change. CI green is not enough to merge a
 NumPy 2 / OpenCV 5 move.
 
 `pyproject.toml` therefore pins `numpy<2`, `opencv-python<5`, `scipy<1.18`,
-and `mediapipe>=0.10.21,<0.10.30`. Drop those ceilings in the same Tasks-API
+and `mediapipe>=0.10.21,<0.10.30`. `.github/dependabot.yml` also ignores
+`opencv-python>=4.12` and `pandas>=3.1`, because Dependabot's resolver run
+fails ("No solution found") when it tries them next to `numpy<2`. Drop those ceilings in the same Tasks-API
 port that lifts the protobuf pin.
 
 ## Path to actually fixing it
